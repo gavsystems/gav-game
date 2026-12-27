@@ -92,10 +92,10 @@ function start(){app.textContent='';if(C.some(function(c){return [c.brand,c.fact
 function intro(){start();var y=el('div','years');y.setAttribute('aria-hidden','true');y.append(el('span',0,'2026'),el('span',0,'2027'));
  var he=el('div','hero');var lg=el('img');lg.src=LOGO_W;lg.alt='GAV SYSTEMS';he.append(lg,y,el('h1',0,'גב אל גב'),el('p','sub','מסיבת סוף שנה'));app.append(he,
  el('p',0,'2026 ו-2027 עומדות גב אל גב, וזה הזמן להכיר את מי שעומדים לידנו. בכל מוקד בגב מערכות עונים בשם מותג אחר. תצליחו לגלות את כולם?'));
- var o=el('ol');['סורקים את הקוד שתלוי במוקד, או בוחרים מוקד מהרשימה.','קוראים את הרמז ומנחשים איזה מותג עונה שם. נתקעתם? יש עד שלושה רמזים.','צדקתם? המותג נוסף לאוסף שלכם. ממשיכים עד שמגלים את כל '+C.length+'.'].forEach(function(t){o.append(el('li',0,t))});
+ var o=el('ol');['בוחרים מוקד מהרשימה.','קוראים את הרמז ומנחשים איזה מותג עונה שם. נתקעתם? יש עד שלושה רמזים.','צדקתם? המותג נוסף לאוסף שלכם. ממשיכים עד שמגלים את כל '+C.length+'.'].forEach(function(t){o.append(el('li',0,t))});
  app.append(o,el('p','soft','אפשר לטעות ואפשר לעצור באמצע. ההתקדמות נשמרת בטלפון.'),btn('go','מתחילים',function(){seen=true;try{localStorage.setItem(KEY+'-intro','1')}catch(e){}if(location.hash==='#help')location.hash='start';else route()}));scrollTo(0,0)}
 function home(){start();bar();var all=count()===C.length;app.append(el('h2',0,all?'גיליתם את כולם!':'מי מעבר לקו?'),
- el('p',0,all?'עכשיו אתם יודעים למי אנחנו נותנים גב. תודה על 2026, וניפגש ב-2027.':'בחרו מוקד או סרקו את הקוד שתלוי בו.'));
+ el('p',0,all?'עכשיו אתם יודעים למי אנחנו נותנים גב. תודה על 2026, וניפגש ב-2027.':'בחרו מוקד וגלו מי עונה שם.'));
  var g=el('div','stamps');C.forEach(function(c){g.append(btn('stamp'+(has(c)?' on':''),has(c)?c.brand:c.place,function(){location.hash=c.id}))});app.append(g,btn('link','איך משחקים?',function(){location.hash='help'}))}
 function reveal(c,fresh){start();bar();var k=el('div','card');k.append(el('p',0,fresh?'נכון! כאן עונים בשם':'כאן עונים בשם'),el('p','big',c.brand),el('p',0,c.fact));
  app.append(k,btn('go','לכל המוקדים',function(){location.hash='start'}));scrollTo(0,0)}
